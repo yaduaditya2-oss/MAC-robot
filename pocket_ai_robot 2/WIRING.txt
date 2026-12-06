@@ -1,0 +1,33 @@
+MAC robot — confirmed GPIO wiring (ESP32-C3 SuperMini)
+
+OLED SH1106 + MPU6050 (shared I2C)
+GPIO21 -> OLED SDA + MPU6050 SDA
+GPIO20 -> OLED SCL + MPU6050 SCL
+3V3 -> OLED VCC and MPU6050 VCC (check module voltage requirements)
+GND -> OLED GND and MPU6050 GND
+OLED I2C address previously detected: 0x3C
+
+Touch sensor TTP223
+GPIO10 <- TTP223 OUT
+3V3 -> TTP223 VCC
+GND -> TTP223 GND
+
+Microphone INMP441 (I2S input)
+GPIO5 <- INMP441 SCK / BCLK
+GPIO4 <- INMP441 WS / LRCLK
+GPIO6 <- INMP441 SD
+GND -> INMP441 L/R (select LEFT channel)
+3V3 -> INMP441 VDD
+GND -> INMP441 GND
+
+Amplifier MAX98357A (I2S output)
+GPIO5 -> amplifier BCLK / BCK
+GPIO4 -> amplifier LRC / L/RCLK / WS
+GPIO7 -> amplifier DIN
+5V/VIN -> amplifier VIN (use a suitable supply)
+GND -> amplifier GND
+Speaker -> amplifier SPK+ and SPK- (not ESP32 GPIOs)
+
+Important: GPIO4 and GPIO5 are shared I2S clock lines between the INMP441 and MAX98357A, as in your specified wiring. Keep the firmware pin definitions aligned with this map. Do not change these GPIO assignments without asking first.
+
+Firmware update reminder: GPIO pin assignments are intentionally unchanged. Amplifier: LRC/WS GPIO4, BCK GPIO5, DIN GPIO7. INMP441 microphone: WS GPIO4, SCK GPIO5, SD GPIO6, L/R to GND. OLED + MPU6050 I2C: SDA GPIO21, SCL GPIO20. TTP223 OUT GPIO10.

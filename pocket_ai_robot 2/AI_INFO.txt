@@ -1,0 +1,17 @@
+MAC cloud AI setup
+
+1. Open secrets.h and paste your keys into GROQ_API_KEY_1 through GROQ_API_KEY_4. Unused slots can remain placeholders.
+2. Save the file and upload the firmware again. API keys are not loaded from the Mac automatically.
+3. Connect MAC to a 2.4 GHz Wi-Fi network. The setup hotspot is MAC-XXXXXX; open http://192.168.4.1.
+4. Open Serial Monitor at 115200 baud. Check [SYSTEM] AI key and [WiFi] status.
+5. Hold the TTP223 touch sensor, speak clearly, and release to send the recording.
+   Or send V in Serial Monitor for hands-free conversation; touch MAC to stop.
+6. Serial logs now report HTTP status and short error details for speech-to-text, chat, and TTS.
+7. Send T in Serial Monitor to test synthesized speaker sound. If that is silent too, troubleshoot I2S wiring/power before debugging AI.
+
+Models: Groq GPT-OSS chat, Whisper transcription, and Orpheus English TTS.
+The firmware is cloud-only; it does not run an offline AI model.
+
+Cute robot persona and phone volume controls are included in v15. Open http://MAC-IP:8080/ from a phone on the same Wi-Fi to change volume; volume saves across power cycles.
+
+Four-key failover: STT, chat, and TTS try another configured key after 401/403, 429, or 5xx errors. Keys in the same Groq organization may share quota. Keep secrets.h private.

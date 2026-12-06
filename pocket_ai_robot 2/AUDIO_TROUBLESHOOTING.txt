@@ -1,0 +1,20 @@
+MAC audio wiring troubleshooting — confirmed GPIO assignments
+
+Your specified wiring:
+  INMP441 microphone: SCK/BCLK -> GPIO5; WS/LRCLK -> GPIO4; SD -> GPIO6; L/R -> GND; VDD -> 3V3; GND -> GND.
+  MAX98357A amplifier: BCLK/BCK -> GPIO5; LRC/LRCLK -> GPIO4; DIN -> GPIO7; VIN -> suitable 5V/VIN supply; GND -> GND. Speaker connects only to SPK+ and SPK-.
+
+If microphone audio is missing:
+- Confirm the microphone VDD is 3.3V and all grounds are common.
+- Confirm L/R is connected to GND for the left channel.
+- Confirm SD goes to GPIO6 (not GPIO7).
+- Keep the INMP441 SCK and WS wires on GPIO5 and GPIO4 respectively.
+
+If speaker audio is missing:
+- Confirm amplifier VIN and GND are powered correctly. The board may not have a power indicator LED.
+- Confirm amplifier DIN goes to GPIO7, BCLK/BCK to GPIO5, and LRC/LRCLK to GPIO4.
+- Confirm the speaker is connected to SPK+ and SPK-, not to ground or an ESP32 GPIO.
+- Confirm the amplifier SD/EN pin is enabled according to your module board.
+- Ensure the ESP32 and amplifier share GND.
+
+Note: The microphone and amplifier share I2S clock lines by design in this wiring. If the firmware reports I2S driver conflicts or one direction does not work, that is a software/I2S driver issue to debug separately; do not change the GPIO assignments without asking.

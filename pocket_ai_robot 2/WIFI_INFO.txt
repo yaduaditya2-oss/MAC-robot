@@ -1,0 +1,10 @@
+MAC Wi-Fi setup
+
+This copy intentionally contains no saved router password. MAC will start its setup hotspot if it has no saved network.
+
+1. Connect your phone or computer to the hotspot named MAC-XXXXXX.
+2. Open http://192.168.4.1.
+3. Choose your 2.4 GHz Wi-Fi network and enter its password, then save/connect.
+4. Open Serial Monitor at 115200 baud and send W to see Wi-Fi status.
+
+Serial commands: W = status, A = setup hotspot, C = clear saved Wi-Fi credentials.
