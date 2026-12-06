@@ -1,0 +1,1 @@
+MAC AI configuration notes from v18. Add your own Groq API key(s) locally in secrets.h. Do not commit real API keys. Use the setup and troubleshooting notes in this folder.
